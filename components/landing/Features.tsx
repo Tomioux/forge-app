@@ -57,7 +57,7 @@ export function Features() {
           <h2 className="text-3xl md:text-5xl font-black tracking-tight">
             Tout ce qu&apos;il te faut pour progresser
           </h2>
-          <p className="mt-4 text-lg text-gray-500 max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-[var(--fg-muted)] max-w-2xl mx-auto">
             Un coaching complet propulsé par l&apos;intelligence artificielle,
             accessible 24h/24.
           </p>
@@ -67,13 +67,13 @@ export function Features() {
           {FEATURES.map((feature) => (
             <div
               key={feature.title}
-              className="bg-white border border-gray-200 rounded-2xl p-6 md:p-8"
+              className="bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl p-6 md:p-8"
             >
-              <div className="w-12 h-12 bg-[#0A0A0A] rounded-xl flex items-center justify-center text-white mb-4">
+              <div className="w-12 h-12 bg-[var(--fg)] rounded-xl flex items-center justify-center text-[var(--bg)] mb-4">
                 {feature.icon}
               </div>
               <h3 className="text-xl font-bold mb-2">{feature.title}</h3>
-              <p className="text-gray-500 leading-relaxed">
+              <p className="text-[var(--fg-muted)] leading-relaxed">
                 {feature.description}
               </p>
             </div>

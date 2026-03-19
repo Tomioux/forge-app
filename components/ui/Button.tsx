@@ -4,6 +4,9 @@ interface ButtonProps {
   size?: "sm" | "md" | "lg";
   href?: string;
   className?: string;
+  onClick?: () => void;
+  disabled?: boolean;
+  type?: "button" | "submit";
 }
 
 export function Button({
@@ -12,13 +15,16 @@ export function Button({
   size = "md",
   href,
   className = "",
+  onClick,
+  disabled = false,
+  type = "button",
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center font-bold rounded-xl transition-colors";
+    "inline-flex items-center justify-center font-bold rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed";
   const variants = {
-    primary: "bg-[#0A0A0A] text-white hover:bg-[#1a1a1a]",
+    primary: "bg-[var(--fg)] text-[var(--bg)] hover:opacity-90",
     secondary:
-      "bg-transparent border-[1.5px] border-gray-200 text-gray-700 hover:border-gray-400",
+      "bg-transparent border-[1.5px] border-[var(--border)] text-[var(--fg-muted)] hover:border-[var(--fg-subtle)]",
   };
   const sizes = {
     sm: "py-2 px-4 text-sm",
@@ -35,5 +41,14 @@ export function Button({
       </a>
     );
   }
-  return <button className={classes}>{children}</button>;
+  return (
+    <button
+      className={classes}
+      onClick={onClick}
+      disabled={disabled}
+      type={type}
+    >
+      {children}
+    </button>
+  );
 }

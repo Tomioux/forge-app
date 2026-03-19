@@ -24,13 +24,13 @@ const TESTIMONIALS = [
 
 export function Testimonials() {
   return (
-    <section className="py-20 md:py-28 bg-white">
+    <section className="py-20 md:py-28 bg-[var(--bg-card)]">
       <div className="max-w-[1120px] mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-black tracking-tight">
             Ils ont testé FORGE
           </h2>
-          <p className="mt-4 text-lg text-gray-500">
+          <p className="mt-4 text-lg text-[var(--fg-muted)]">
             Des résultats concrets, des vrais retours.
           </p>
         </div>
@@ -39,20 +39,20 @@ export function Testimonials() {
           {TESTIMONIALS.map((t) => (
             <div
               key={t.name}
-              className="bg-[#FAFAFA] border border-gray-200 rounded-2xl p-6 md:p-8"
+              className="bg-[var(--bg)] border border-[var(--border)] rounded-2xl p-6 md:p-8"
             >
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-[#0A0A0A] rounded-full flex items-center justify-center">
-                  <span className="text-white font-bold text-sm">
+                <div className="w-10 h-10 bg-[var(--fg)] rounded-full flex items-center justify-center">
+                  <span className="text-[var(--bg)] font-bold text-sm">
                     {t.initials}
                   </span>
                 </div>
                 <div>
                   <div className="font-bold text-sm">{t.name}</div>
-                  <div className="text-xs text-gray-500">{t.situation}</div>
+                  <div className="text-xs text-[var(--fg-muted)]">{t.situation}</div>
                 </div>
               </div>
-              <p className="text-gray-600 leading-relaxed text-sm">
+              <p className="text-[var(--fg-muted)] leading-relaxed text-sm">
                 &ldquo;{t.quote}&rdquo;
               </p>
             </div>

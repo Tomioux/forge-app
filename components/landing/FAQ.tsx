@@ -33,7 +33,7 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="py-20 md:py-28 bg-white">
+    <section id="faq" className="py-20 md:py-28 bg-[var(--bg-card)]">
       <div className="max-w-[720px] mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-black tracking-tight">
@@ -45,15 +45,15 @@ export function FAQ() {
           {QUESTIONS.map((item, i) => (
             <div
               key={i}
-              className="border border-gray-200 rounded-xl overflow-hidden"
+              className="border border-[var(--border)] rounded-xl overflow-hidden"
             >
               <button
-                className="w-full flex items-center justify-between p-5 text-left font-semibold text-sm hover:bg-gray-50 transition-colors"
+                className="w-full flex items-center justify-between p-5 text-left font-semibold text-sm hover:bg-[var(--border-light)] transition-colors"
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
               >
                 {item.q}
                 <svg
-                  className={`w-5 h-5 shrink-0 text-gray-400 transition-transform ${
+                  className={`w-5 h-5 shrink-0 text-[var(--fg-subtle)] transition-transform ${
                     openIndex === i ? "rotate-180" : ""
                   }`}
                   fill="none"
@@ -69,7 +69,7 @@ export function FAQ() {
                 </svg>
               </button>
               {openIndex === i && (
-                <div className="px-5 pb-5 text-sm text-gray-500 leading-relaxed">
+                <div className="px-5 pb-5 text-sm text-[var(--fg-muted)] leading-relaxed">
                   {item.a}
                 </div>
               )}

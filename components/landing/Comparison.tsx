@@ -33,7 +33,7 @@ export function Comparison() {
           <h2 className="text-3xl md:text-5xl font-black tracking-tight">
             Pourquoi FORGE ?
           </h2>
-          <p className="mt-4 text-lg text-gray-500">
+          <p className="mt-4 text-lg text-[var(--fg-muted)]">
             Le meilleur des deux mondes : la personnalisation d&apos;un coach, le prix d&apos;une app.
           </p>
         </div>
@@ -41,15 +41,15 @@ export function Comparison() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[500px]">
             <thead>
-              <tr className="border-b border-gray-200">
-                <th className="text-left py-4 px-4 font-semibold text-gray-500 text-sm"></th>
-                <th className="py-4 px-4 font-semibold text-gray-500 text-sm">
+              <tr className="border-b border-[var(--border)]">
+                <th className="text-left py-4 px-4 font-semibold text-[var(--fg-muted)] text-sm"></th>
+                <th className="py-4 px-4 font-semibold text-[var(--fg-muted)] text-sm">
                   Apps classiques
                 </th>
-                <th className="py-4 px-4 font-semibold text-gray-500 text-sm">
+                <th className="py-4 px-4 font-semibold text-[var(--fg-muted)] text-sm">
                   Coach perso
                 </th>
-                <th className="py-4 px-4 font-bold text-[#0A0A0A] text-sm bg-gray-50 rounded-t-xl">
+                <th className="py-4 px-4 font-bold text-sm bg-[var(--bg-card)] rounded-t-xl">
                   FORGE
                 </th>
               </tr>
@@ -58,7 +58,7 @@ export function Comparison() {
               {ROWS.map((row, i) => (
                 <tr
                   key={row.label}
-                  className={i < ROWS.length - 1 ? "border-b border-gray-100" : ""}
+                  className={i < ROWS.length - 1 ? "border-b border-[var(--border-light)]" : ""}
                 >
                   <td className="py-4 px-4 font-medium text-sm">
                     {row.label}
@@ -69,7 +69,7 @@ export function Comparison() {
                   <td className="py-4 px-4 text-center">
                     <div className="flex justify-center">{row.coach}</div>
                   </td>
-                  <td className="py-4 px-4 text-center bg-gray-50">
+                  <td className="py-4 px-4 text-center bg-[var(--bg-card)]">
                     <div className="flex justify-center">{row.forge}</div>
                   </td>
                 </tr>

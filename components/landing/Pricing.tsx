@@ -62,18 +62,18 @@ export function Pricing() {
           <h2 className="text-3xl md:text-5xl font-black tracking-tight">
             Des tarifs simples
           </h2>
-          <p className="mt-4 text-lg text-gray-500">
+          <p className="mt-4 text-lg text-[var(--fg-muted)]">
             Pas de frais cachés. Économise 40% avec l&apos;abonnement annuel.
           </p>
 
           {/* Toggle mensuel / annuel */}
-          <div className="mt-8 inline-flex items-center gap-3 bg-white border border-gray-200 rounded-full p-1">
+          <div className="mt-8 inline-flex items-center gap-3 bg-[var(--bg-card)] border border-[var(--border)] rounded-full p-1">
             <button
               onClick={() => setIsAnnual(false)}
               className={`py-2 px-5 rounded-full text-sm font-semibold transition-all ${
                 !isAnnual
-                  ? "bg-[#0A0A0A] text-white"
-                  : "text-gray-500 hover:text-gray-700"
+                  ? "bg-[var(--fg)] text-[var(--bg)]"
+                  : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
               }`}
             >
               Mensuel
@@ -82,8 +82,8 @@ export function Pricing() {
               onClick={() => setIsAnnual(true)}
               className={`py-2 px-5 rounded-full text-sm font-semibold transition-all flex items-center gap-2 ${
                 isAnnual
-                  ? "bg-[#0A0A0A] text-white"
-                  : "text-gray-500 hover:text-gray-700"
+                  ? "bg-[var(--fg)] text-[var(--bg)]"
+                  : "text-[var(--fg-muted)] hover:text-[var(--fg)]"
               }`}
             >
               Annuel
@@ -112,7 +112,7 @@ export function Pricing() {
                 className={`rounded-2xl p-6 md:p-8 ${
                   plan.highlighted
                     ? "bg-[#0A0A0A] text-white border-2 border-[#0A0A0A] relative"
-                    : "bg-white border border-gray-200"
+                    : "bg-[var(--bg-card)] border border-[var(--border)]"
                 }`}
               >
                 {plan.highlighted && (
@@ -124,7 +124,7 @@ export function Pricing() {
                   <h3 className="text-xl font-bold">{plan.name}</h3>
                   <p
                     className={`text-sm mt-1 ${
-                      plan.highlighted ? "text-gray-300" : "text-gray-500"
+                      plan.highlighted ? "text-gray-300" : "text-[var(--fg-muted)]"
                     }`}
                   >
                     {plan.description}
@@ -137,7 +137,7 @@ export function Pricing() {
                     </span>
                     <span
                       className={`text-sm ${
-                        plan.highlighted ? "text-gray-300" : "text-gray-500"
+                        plan.highlighted ? "text-gray-300" : "text-[var(--fg-muted)]"
                       }`}
                     >
                       /mois
@@ -147,7 +147,7 @@ export function Pricing() {
                     <div className="mt-1 flex items-center gap-2">
                       <span
                         className={`text-sm line-through ${
-                          plan.highlighted ? "text-gray-500" : "text-gray-400"
+                          plan.highlighted ? "text-gray-500" : "text-[var(--fg-subtle)]"
                         }`}
                       >
                         {formatPrice(plan.monthlyPrice)}€
@@ -181,7 +181,7 @@ export function Pricing() {
                       ) : (
                         <svg
                           className={`w-4 h-4 shrink-0 ${
-                            plan.highlighted ? "text-gray-500" : "text-gray-300"
+                            plan.highlighted ? "text-gray-500" : "text-[var(--border)]"
                           }`}
                           fill="none"
                           viewBox="0 0 24 24"

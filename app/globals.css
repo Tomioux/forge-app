@@ -1,15 +1,33 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --bg: #FAFAFA;
-  --black: #0A0A0A;
+  --bg-card: #FFFFFF;
+  --fg: #0A0A0A;
+  --fg-muted: #777777;
+  --fg-subtle: #999999;
+  --border: #E0E0E0;
+  --border-light: #F0F0F0;
   --green: #22C55E;
   --red: #EF4444;
   --amber: #F59E0B;
   --blue: #3B82F6;
 }
 
+.dark {
+  --bg: #0A0A0A;
+  --bg-card: #141414;
+  --fg: #F5F5F5;
+  --fg-muted: #A0A0A0;
+  --fg-subtle: #666666;
+  --border: #2A2A2A;
+  --border-light: #1A1A1A;
+}
+
 body {
   background-color: var(--bg);
-  color: var(--black);
+  color: var(--fg);
+  transition: background-color 0.2s, color 0.2s;
 }

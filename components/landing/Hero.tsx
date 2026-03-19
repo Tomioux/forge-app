@@ -12,7 +12,7 @@ export function Hero() {
             <br />
             pas l&apos;inverse.
           </h1>
-          <p className="mt-6 text-lg text-gray-500 max-w-lg mx-auto md:mx-0">
+          <p className="mt-6 text-lg text-[var(--fg-muted)] max-w-lg mx-auto md:mx-0">
             Coaching musculation propulsé par l&apos;IA. Programme, nutrition,
             suivi — tout est personnalisé et s&apos;adapte à tes performances en
             temps réel.
@@ -29,20 +29,20 @@ export function Hero() {
 
         {/* Mockup placeholder */}
         <div className="flex-1 flex justify-center">
-          <div className="w-[280px] h-[560px] bg-white rounded-[40px] border-[3px] border-gray-200 p-3 shadow-lg">
-            <div className="w-full h-full bg-gray-100 rounded-[32px] flex flex-col items-center justify-center gap-4">
-              <div className="w-16 h-16 bg-[#0A0A0A] rounded-2xl flex items-center justify-center">
-                <span className="text-white font-black text-xl">F</span>
+          <div className="w-[280px] h-[560px] bg-[var(--bg-card)] rounded-[40px] border-[3px] border-[var(--border)] p-3 shadow-lg">
+            <div className="w-full h-full bg-[var(--border-light)] rounded-[32px] flex flex-col items-center justify-center gap-4">
+              <div className="w-16 h-16 bg-[var(--fg)] rounded-2xl flex items-center justify-center">
+                <span className="text-[var(--bg)] font-black text-xl">F</span>
               </div>
-              <span className="text-sm font-semibold text-gray-400">
+              <span className="text-sm font-semibold text-[var(--fg-subtle)]">
                 Aperçu de l&apos;app
               </span>
               <div className="w-3/4 space-y-3 mt-4">
-                <div className="h-3 bg-gray-200 rounded-full" />
-                <div className="h-3 bg-gray-200 rounded-full w-2/3" />
-                <div className="h-8 bg-[#0A0A0A] rounded-lg mt-4" />
-                <div className="h-3 bg-gray-200 rounded-full w-1/2 mt-4" />
-                <div className="h-3 bg-gray-200 rounded-full w-3/4" />
+                <div className="h-3 bg-[var(--border)] rounded-full" />
+                <div className="h-3 bg-[var(--border)] rounded-full w-2/3" />
+                <div className="h-8 bg-[var(--fg)] rounded-lg mt-4" />
+                <div className="h-3 bg-[var(--border)] rounded-full w-1/2 mt-4" />
+                <div className="h-3 bg-[var(--border)] rounded-full w-3/4" />
               </div>
             </div>
           </div>

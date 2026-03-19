@@ -21,13 +21,13 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section className="py-20 md:py-28 bg-white">
+    <section className="py-20 md:py-28 bg-[var(--bg-card)]">
       <div className="max-w-[1120px] mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-black tracking-tight">
             Comment ça marche
           </h2>
-          <p className="mt-4 text-lg text-gray-500">
+          <p className="mt-4 text-lg text-[var(--fg-muted)]">
             3 étapes pour un programme sur-mesure.
           </p>
         </div>
@@ -35,11 +35,11 @@ export function HowItWorks() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
           {STEPS.map((step) => (
             <div key={step.number} className="text-center md:text-left">
-              <div className="text-5xl font-black text-gray-200 mb-4">
+              <div className="text-5xl font-black text-[var(--border)] mb-4">
                 {step.number}
               </div>
               <h3 className="text-xl font-bold mb-2">{step.title}</h3>
-              <p className="text-gray-500 leading-relaxed">
+              <p className="text-[var(--fg-muted)] leading-relaxed">
                 {step.description}
               </p>
             </div>
