@@ -6,6 +6,11 @@ import getAnthropicClient from "@/lib/claude";
 import { SYSTEM_PROMPT_COACHING } from "@/lib/prompts/system-coaching";
 import { buildGenerateProgramPrompt } from "@/lib/prompts/generate-program";
 import { OnboardingData } from "@/types/user";
+import {
+  sendPaymentConfirmationEmail,
+  sendProgramReadyEmail,
+  sendPaymentFailedEmail,
+} from "@/lib/emails";
 
 export const dynamic = "force-dynamic";
 
@@ -34,6 +39,19 @@ export async function POST(request: NextRequest) {
         if (!userId || !plan) {
           console.error("Missing metadata in checkout session");
           break;
+        }
+
+        // Email confirmation de paiement (envoi immédiat, avant la génération)
+        const userEmail = session.customer_details?.email || session.customer_email;
+        const period = session.metadata?.period || "monthly";
+        if (userEmail) {
+          sendPaymentConfirmationEmail(
+            userEmail,
+            "", // prenom récupéré après le fetch profil
+            plan,
+            period,
+            session.amount_total || 0
+          ).catch((e) => console.error("Email confirmation paiement échoué:", e));
         }
 
         // Update profile with subscription info
@@ -124,6 +142,12 @@ export async function POST(request: NextRequest) {
             .from("profiles")
             .update({ program_status: "ready" })
             .eq("user_id", userId);
+
+          // Email programme prêt
+          if (userEmail) {
+            sendProgramReadyEmail(userEmail, profile.prenom || "", plan)
+              .catch((e) => console.error("Email programme prêt échoué:", e));
+          }
         } catch (genError) {
           console.error("Program generation error:", genError);
           await supabaseAdmin
@@ -325,6 +349,19 @@ export async function POST(request: NextRequest) {
           .from("profiles")
           .update({ subscription_status: "past_due" })
           .eq("stripe_customer_id", customerId);
+
+        // Email paiement échoué
+        const failedEmail = invoice.customer_email;
+        if (failedEmail) {
+          const { data: failedProfile } = await supabaseAdmin
+            .from("profiles")
+            .select("prenom")
+            .eq("stripe_customer_id", customerId)
+            .single();
+
+          sendPaymentFailedEmail(failedEmail, failedProfile?.prenom || "")
+            .catch((e) => console.error("Email paiement échoué:", e));
+        }
 
         break;
       }
