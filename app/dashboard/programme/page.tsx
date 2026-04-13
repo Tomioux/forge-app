@@ -17,6 +17,17 @@ export default function ProgrammePage() {
   const [loading, setLoading] = useState(true);
   const [openSeance, setOpenSeance] = useState<string | null>(null);
 
+  async function handleCompleteSeance(seanceNom: string) {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) return;
+    await fetch("/api/suivi/workout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
+      body: JSON.stringify({ seance_nom: seanceNom, program_id: program?.id }),
+    });
+    alert("Séance enregistrée ! 💪");
+  }
+
   useEffect(() => {
     async function load() {
       const { data: { session } } = await supabase.auth.getSession();
@@ -128,6 +139,14 @@ export default function ProgrammePage() {
                       </div>
                     </div>
                   ))}
+                  <div className="pt-3 border-t border-zinc-700 mt-3">
+                    <button
+                      onClick={() => handleCompleteSeance(seance.nom)}
+                      className="w-full py-2.5 bg-[#22C55E]/10 border border-[#22C55E]/30 text-[#22C55E] text-sm font-bold rounded-xl hover:bg-[#22C55E]/20 transition-colors"
+                    >
+                      Séance terminée ✓
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
