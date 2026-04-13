@@ -18,7 +18,7 @@ interface ProgramData {
 type PageState =
   | { status: "loading" }
   | { status: "generating" }
-  | { status: "ready"; program: ProgramData; prenom: string; seancesFaites: number }
+  | { status: "ready"; program: ProgramData; prenom: string; seancesFaites: number; userId: string }
   | { status: "empty" }
   | { status: "error"; message: string };
 
@@ -52,11 +52,22 @@ export default function DashboardPage() {
 
           const data = await res.json();
           localStorage.removeItem(STORAGE_KEY);
+
+          // Séances complétées cette semaine
+          const startOfWeek = new Date();
+          startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay());
+          const { data: completedWorkouts } = await supabase
+            .from("workout_log")
+            .select("id")
+            .eq("user_id", session.user.id)
+            .gte("completed_at", startOfWeek.toISOString().split("T")[0]);
+
           setState({
             status: "ready",
             program: data.program,
             prenom: onboardingData.prenom || "toi",
-            seancesFaites: 0,
+            seancesFaites: completedWorkouts?.length ?? 0,
+            userId: session.user.id,
           });
         } catch (err) {
           setState({
@@ -90,11 +101,21 @@ export default function DashboardPage() {
           return;
         }
 
+        // Séances complétées cette semaine
+        const startOfWeek = new Date();
+        startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay());
+        const { data: completedWorkouts } = await supabase
+          .from("workout_log")
+          .select("id")
+          .eq("user_id", session.user.id)
+          .gte("completed_at", startOfWeek.toISOString().split("T")[0]);
+
         setState({
           status: "ready",
           program: programs[0] as ProgramData,
           prenom: profile.prenom,
-          seancesFaites: 0, // sera dynamique en Task 7
+          seancesFaites: completedWorkouts?.length ?? 0,
+          userId: session.user.id,
         });
       }
     }
