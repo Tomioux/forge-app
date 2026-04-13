@@ -51,11 +51,12 @@ function MacroBar({ label, value, max, color }: { label: string; value: number; 
 export default function NutritionPage() {
   const [tab, setTab] = useState<Tab>("guide");
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function load() {
       const { data: { session } } = await supabase.auth.getSession();
-      if (!session) return;
+      if (!session) { setLoading(false); return; }
       const { data: profiles } = await supabase
         .from("profiles")
         .select("prenom, poids, objectif, experience")
@@ -63,6 +64,7 @@ export default function NutritionPage() {
         .order("created_at", { ascending: false })
         .limit(1);
       if (profiles?.length) setProfile(profiles[0] as Profile);
+      setLoading(false);
     }
     load();
   }, []);
@@ -79,6 +81,12 @@ export default function NutritionPage() {
     { id: "recettes", label: "Recettes" },
     { id: "complements", label: "Compléments" },
   ];
+
+  if (loading) return (
+    <div className="flex items-center justify-center min-h-[40vh]">
+      <div className="w-8 h-8 border-2 border-zinc-700 border-t-[#22C55E] rounded-full animate-spin" />
+    </div>
+  );
 
   return (
     <div>
