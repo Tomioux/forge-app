@@ -26,11 +26,48 @@ export function buildGenerateProgramPrompt(data: OnboardingData): string {
       ? calculateIMC(data.poids, data.taille)
       : "non calculé";
 
+  const objectifStr =
+    data.objectif === "autre"
+      ? `Autre — ${data.objectif_autre}`
+      : OBJECTIF_LABELS[data.objectif] || data.objectif;
+
+  const frequenceStr =
+    data.frequence === -1
+      ? `Variable — ${data.frequence_autre}`
+      : `${data.frequence} séances/semaine`;
+
+  const frequenceNb =
+    data.frequence === -1 ? 3 : data.frequence ?? 3; // fallback pour les instructions
+
+  const dureeStr =
+    data.duree_seance === -1
+      ? `Variable — ${data.duree_seance_autre}`
+      : `${data.duree_seance} minutes`;
+
+  const dureeNb =
+    data.duree_seance === -1 ? 60 : data.duree_seance ?? 60;
+
+  const lieuLabels: Record<string, string> = {
+    maison: "À la maison",
+    exterieur: "En extérieur",
+    salle: "En salle de sport",
+  };
+
+  const lieuStr = data.lieu_entrainement
+    ? lieuLabels[data.lieu_entrainement] || data.lieu_entrainement
+    : "Non précisé";
+
+  const salleStr =
+    data.lieu_entrainement === "salle" && data.nom_salle
+      ? ` (${data.nom_salle})`
+      : "";
+
   const equipementStr =
-    data.equipement.length > 0
-      ? data.equipement.join(", ") +
-        (data.equipement_autre ? `, ${data.equipement_autre}` : "")
-      : "Salle complète (tout l'équipement disponible)";
+    data.lieu_entrainement === "salle"
+      ? `Accès complet à la salle${salleStr}`
+      : data.equipement.length > 0
+      ? data.equipement.join(", ")
+      : "Non précisé";
 
   const blessureStr = data.blessures
     ? `OUI — ${data.blessure_detail || "Non précisé"}`
@@ -46,23 +83,25 @@ export function buildGenerateProgramPrompt(data: OnboardingData): string {
 - **Taille** : ${data.taille} cm
 - **Poids** : ${data.poids} kg
 - **IMC** : ${imc}
-- **Objectif** : ${OBJECTIF_LABELS[data.objectif] || data.objectif}
+- **Objectif** : ${objectifStr}
 - **Niveau d'expérience** : ${EXPERIENCE_LABELS[data.experience] || data.experience}
-- **Fréquence d'entraînement** : ${data.frequence} séances/semaine
-- **Durée par séance** : ${data.duree_seance} minutes
+- **Lieu d'entraînement** : ${lieuStr}
 - **Équipement disponible** : ${equipementStr}
+- **Fréquence d'entraînement** : ${frequenceStr}
+- **Durée par séance** : ${dureeStr}
 - **Blessures / Restrictions** : ${blessureStr}
 
 ## Instructions
 
 1. Détermine le type de programme optimal selon le niveau et la fréquence (full_body, upper_lower, ppl, ou custom)
-2. Crée exactement ${data.frequence} séances distinctes pour la semaine
-3. Chaque séance doit respecter la durée de ${data.duree_seance} minutes (estimation réaliste avec repos inclus)
+2. Crée exactement ${frequenceNb} séances distinctes pour la semaine
+3. Chaque séance doit respecter la durée de ${dureeNb} minutes (estimation réaliste avec repos inclus)
 4. Adapte le volume et l'intensité au niveau "${data.experience}"
-5. Tiens compte de l'objectif "${data.objectif}" dans les fourchettes de répétitions et la logique de progression
-6. Si blessure : adapte les exercices en évitant les mouvements à risque et propose des alternatives sûres
-7. Équilibre push/pull dans l'ensemble de la semaine
-8. Pour chaque exercice, indique la charge suggérée (ex: "60-70% 1RM", "poids du corps", "20-30 kg selon niveau", "ajuster pour atteindre RPE 7-8")
+5. Tiens compte de l'objectif dans les fourchettes de répétitions et la logique de progression
+6. Adapte TOUS les exercices au lieu d'entraînement et à l'équipement disponible — aucun exercice ne doit nécessiter du matériel absent
+7. Si blessure : adapte les exercices en évitant les mouvements à risque et propose des alternatives sûres
+8. Équilibre push/pull dans l'ensemble de la semaine
+9. Pour chaque exercice, indique la charge suggérée (ex: "60-70% 1RM", "poids du corps", "20-30 kg selon niveau", "ajuster pour atteindre RPE 7-8")
 
 ## Format de sortie requis (JSON STRICT)
 

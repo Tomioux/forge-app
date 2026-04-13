@@ -26,11 +26,17 @@ export interface OnboardingData {
   age: number | null;
   taille: number | null;
   poids: number | null;
-  objectif: UserProfile["objectif"] | "";
+  objectif: UserProfile["objectif"] | "autre" | "";
+  objectif_autre: string;
   experience: UserProfile["experience"] | "";
-  frequence: number | null;
-  duree_seance: number | null;
+  frequence: number | null; // -1 = autre
+  frequence_autre: string;
+  duree_seance: number | null; // -1 = autre
+  duree_seance_autre: string;
+  lieu_entrainement: "maison" | "exterieur" | "salle" | "";
+  nom_salle: string;
   equipement: string[];
+  equipement_autre: string;
   blessures: boolean | null;
   blessure_detail: string;
 }
@@ -42,10 +48,16 @@ export const INITIAL_ONBOARDING_DATA: OnboardingData = {
   taille: null,
   poids: null,
   objectif: "",
+  objectif_autre: "",
   experience: "",
   frequence: null,
+  frequence_autre: "",
   duree_seance: null,
+  duree_seance_autre: "",
+  lieu_entrainement: "",
+  nom_salle: "",
   equipement: [],
+  equipement_autre: "",
   blessures: null,
   blessure_detail: "",
 };
