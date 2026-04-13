@@ -55,4 +55,5 @@ export interface StepProps {
   onUpdate: (fields: Partial<OnboardingData>) => void;
   onNext: () => void;
   onBack?: () => void;
+  onShowAuth?: () => void;
 }
