@@ -26,9 +26,20 @@ const GOALS = [
     description: "Reprendre une activité physique",
     icon: "🎯",
   },
+  {
+    value: "autre" as const,
+    title: "Autre objectif",
+    description: "Mon objectif ne rentre pas dans ces cases",
+    icon: "✏️",
+  },
 ];
 
 export function StepGoal({ data, onUpdate, onNext, onBack }: StepProps) {
+  const isAutre = data.objectif === "autre";
+  const canContinue =
+    data.objectif !== "" &&
+    (data.objectif !== "autre" || data.objectif_autre.trim() !== "");
+
   return (
     <div>
       <h2 className="text-2xl font-black tracking-tight mb-1">Ton objectif</h2>
@@ -66,6 +77,19 @@ export function StepGoal({ data, onUpdate, onNext, onBack }: StepProps) {
         ))}
       </div>
 
+      {isAutre && (
+        <div className="mt-4">
+          <textarea
+            autoFocus
+            value={data.objectif_autre}
+            onChange={(e) => onUpdate({ objectif_autre: e.target.value })}
+            placeholder="Décris ton objectif en quelques mots..."
+            rows={3}
+            className="w-full px-4 py-3 bg-[var(--bg-card)] border border-[var(--border)] rounded-xl text-[var(--fg)] placeholder:text-[var(--fg-subtle)] text-sm outline-none focus:border-[var(--fg-subtle)] transition-colors resize-none"
+          />
+        </div>
+      )}
+
       <div className="mt-8 flex gap-3">
         {onBack && (
           <Button variant="secondary" onClick={onBack} className="flex-none">
@@ -74,11 +98,7 @@ export function StepGoal({ data, onUpdate, onNext, onBack }: StepProps) {
             </svg>
           </Button>
         )}
-        <Button
-          onClick={onNext}
-          disabled={data.objectif === ""}
-          className="flex-1"
-        >
+        <Button onClick={onNext} disabled={!canContinue} className="flex-1">
           Continuer
         </Button>
       </div>

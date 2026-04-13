@@ -32,6 +32,12 @@ export function Header() {
             </a>
           ))}
           <ThemeToggle />
+          <a
+            href="/login"
+            className="text-sm font-medium text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors"
+          >
+            Se connecter
+          </a>
           <Button size="sm" href="/onboarding">
             Commencer
           </Button>
@@ -76,6 +82,13 @@ export function Header() {
               {link.label}
             </a>
           ))}
+          <a
+            href="/login"
+            className="text-sm font-medium text-[var(--fg-muted)]"
+            onClick={() => setMenuOpen(false)}
+          >
+            Se connecter
+          </a>
           <Button size="sm" href="/onboarding">
             Commencer
           </Button>

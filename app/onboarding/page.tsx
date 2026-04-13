@@ -12,30 +12,32 @@ import { StepDuration } from "@/components/onboarding/StepDuration";
 import { StepEquipment } from "@/components/onboarding/StepEquipment";
 import { StepInjuries } from "@/components/onboarding/StepInjuries";
 import { StepSummary } from "@/components/onboarding/StepSummary";
+import { AuthModal } from "@/components/onboarding/AuthModal";
 import { INITIAL_ONBOARDING_DATA, type OnboardingData } from "@/types/user";
 
 const TOTAL_STEPS = 9;
+const STORAGE_KEY = "forge_pending_onboarding";
 
 export default function OnboardingPage() {
   const [currentStep, setCurrentStep] = useState(0);
-  const [formData, setFormData] = useState<OnboardingData>(
-    INITIAL_ONBOARDING_DATA
-  );
+  const [formData, setFormData] = useState<OnboardingData>(INITIAL_ONBOARDING_DATA);
+  const [showAuth, setShowAuth] = useState(false);
 
   const handleUpdate = (fields: Partial<OnboardingData>) => {
     setFormData((prev) => ({ ...prev, ...fields }));
   };
 
   const goNext = () => {
-    if (currentStep < TOTAL_STEPS - 1) {
-      setCurrentStep((s) => s + 1);
-    }
+    if (currentStep < TOTAL_STEPS - 1) setCurrentStep((s) => s + 1);
   };
 
   const goBack = () => {
-    if (currentStep > 0) {
-      setCurrentStep((s) => s - 1);
-    }
+    if (currentStep > 0) setCurrentStep((s) => s - 1);
+  };
+
+  const handleShowAuth = () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+    setShowAuth(true);
   };
 
   const stepProps = {
@@ -43,6 +45,7 @@ export default function OnboardingPage() {
     onUpdate: handleUpdate,
     onNext: goNext,
     onBack: currentStep > 0 ? goBack : undefined,
+    onShowAuth: handleShowAuth,
   };
 
   return (
@@ -76,6 +79,9 @@ export default function OnboardingPage() {
         {currentStep === 7 && <StepInjuries {...stepProps} />}
         {currentStep === 8 && <StepSummary {...stepProps} />}
       </main>
+
+      {/* Modal auth */}
+      {showAuth && <AuthModal onClose={() => setShowAuth(false)} />}
     </div>
   );
 }

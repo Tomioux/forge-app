@@ -49,7 +49,7 @@ function getIMCAdvice(imc: number, objectif: string): string {
   return "FORGE va créer un programme progressif et sécurisé, adapté à ton niveau actuel, pour t'accompagner vers tes objectifs.";
 }
 
-export function StepSummary({ data, onBack }: StepProps) {
+export function StepSummary({ data, onBack, onShowAuth }: StepProps) {
   const imc =
     data.poids && data.taille ? calculateIMC(data.poids, data.taille) : null;
   const imcInfo = imc ? getIMCCategory(imc) : null;
@@ -201,7 +201,7 @@ export function StepSummary({ data, onBack }: StepProps) {
             </svg>
           </Button>
         )}
-        <Button className="flex-1">
+        <Button className="flex-1" onClick={onShowAuth}>
           Voir mon programme complet →
         </Button>
       </div>
