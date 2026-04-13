@@ -18,7 +18,7 @@ interface ProgramData {
 type PageState =
   | { status: "loading" }
   | { status: "generating" }
-  | { status: "ready"; program: ProgramData; prenom: string }
+  | { status: "ready"; program: ProgramData; prenom: string; seancesFaites: number }
   | { status: "empty" }
   | { status: "error"; message: string };
 
@@ -56,6 +56,7 @@ export default function DashboardPage() {
             status: "ready",
             program: data.program,
             prenom: onboardingData.prenom || "toi",
+            seancesFaites: 0,
           });
         } catch (err) {
           setState({
@@ -64,7 +65,6 @@ export default function DashboardPage() {
           });
         }
       } else {
-        // Utilisateur existant — charger depuis Supabase
         const { data: profiles } = await supabase
           .from("profiles")
           .select("id, prenom")
@@ -94,6 +94,7 @@ export default function DashboardPage() {
           status: "ready",
           program: programs[0] as ProgramData,
           prenom: profile.prenom,
+          seancesFaites: 0, // sera dynamique en Task 7
         });
       }
     }
@@ -139,69 +140,105 @@ export default function DashboardPage() {
     );
   }
 
-  const { program, prenom } = state;
+  const { program, prenom, seancesFaites } = state;
+  const seancesPrevues = program.seances?.length ?? 0;
+  const weekProgress = seancesPrevues > 0 ? seancesFaites / seancesPrevues : 0;
 
   return (
     <div>
-      {/* Header */}
-      <div className="mb-6">
-        <h1 className="text-2xl font-black text-white">Bonjour {prenom}</h1>
-        <p className="text-sm text-zinc-400 mt-1">Ton programme personnalisé est prêt</p>
-      </div>
-
-      {/* Résumé */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 mb-6">
-        <div className="flex items-center justify-between mb-3">
-          <h2 className="font-bold text-white">Programme</h2>
-          <span className="text-xs px-3 py-1 rounded-full bg-green-500/20 text-green-400 font-medium">
-            {program.type_programme || "Personnalisé"}
-          </span>
+      {/* Anneau de progression semaine */}
+      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 mb-4 flex items-center gap-6">
+        <div className="relative w-24 h-24 shrink-0">
+          <svg className="w-24 h-24 -rotate-90" viewBox="0 0 96 96">
+            <circle cx="48" cy="48" r="38" fill="none" stroke="#27272a" strokeWidth="8" />
+            <circle
+              cx="48" cy="48" r="38" fill="none"
+              stroke="#22C55E" strokeWidth="8"
+              strokeLinecap="round"
+              strokeDasharray={`${2 * Math.PI * 38}`}
+              strokeDashoffset={`${2 * Math.PI * 38 * (1 - weekProgress)}`}
+              className="transition-all duration-700"
+            />
+          </svg>
+          <div className="absolute inset-0 flex flex-col items-center justify-center">
+            <span className="text-2xl font-black text-white">{seancesFaites}</span>
+            <span className="text-xs text-zinc-500">/{seancesPrevues}</span>
+          </div>
         </div>
-        {program.resume && (
-          <p className="text-sm text-zinc-300 leading-relaxed">{program.resume}</p>
-        )}
+        <div>
+          <p className="text-xs text-zinc-500 uppercase tracking-wider mb-1">Cette semaine</p>
+          <p className="text-xl font-black text-white">
+            {seancesFaites === 0
+              ? "C'est parti !"
+              : seancesFaites >= seancesPrevues
+              ? "Semaine complète"
+              : `${seancesPrevues - seancesFaites} séance${seancesPrevues - seancesFaites > 1 ? "s" : ""} restante${seancesPrevues - seancesFaites > 1 ? "s" : ""}`}
+          </p>
+          <p className="text-sm text-zinc-400 mt-1">Bonjour {prenom}</p>
+        </div>
       </div>
 
-      {/* Séances */}
+      {/* Prochaine séance */}
       {program.seances && program.seances.length > 0 && (
-        <div className="mb-6">
-          <h2 className="font-bold text-white mb-3">
-            Séances ({program.seances.length}/semaine)
-          </h2>
-          <div className="space-y-3">
-            {program.seances.map((seance, idx) => (
-              <div
-                key={seance.id || idx}
-                className="bg-zinc-900 border border-zinc-800 rounded-xl p-4"
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-semibold text-white text-sm">{seance.nom}</h3>
-                  {seance.duree_estimee > 0 && (
-                    <span className="text-xs text-zinc-500">{seance.duree_estimee} min</span>
-                  )}
-                </div>
-                {seance.exercices && seance.exercices.length > 0 && (
-                  <div className="space-y-1.5">
-                    {seance.exercices.map((ex, i) => (
-                      <div key={ex.id || i} className="flex items-center justify-between text-xs">
-                        <span className="text-zinc-300">{ex.nom}</span>
-                        <span className="text-zinc-500 ml-4 shrink-0">
-                          {ex.series}×{ex.repetitions}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
+        <div className="bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-2xl p-5 mb-4">
+          <p className="text-xs font-semibold text-[#22C55E] uppercase tracking-wider mb-2">Prochaine séance</p>
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-lg font-black text-white">{program.seances[0].nom}</h2>
+              <p className="text-sm text-zinc-400 mt-0.5">
+                {program.seances[0].exercices.length} exercices · {program.seances[0].duree_estimee} min
+              </p>
+            </div>
+            <a
+              href="/dashboard/programme"
+              className="bg-[#22C55E] text-black font-bold text-sm px-4 py-2.5 rounded-xl hover:bg-green-400 transition-colors shrink-0"
+            >
+              Démarrer
+            </a>
           </div>
         </div>
       )}
 
+      {/* Vue semaine */}
+      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 mb-4">
+        <p className="text-xs text-zinc-500 uppercase tracking-wider mb-3">Programme de la semaine</p>
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          {["L", "M", "Me", "J", "V", "S", "D"].map((jour, i) => {
+            const seance = program.seances.find((s) => s.jour === i + 1);
+            const isToday = new Date().getDay() === (i === 6 ? 0 : i + 1);
+            return (
+              <div key={jour} className="flex flex-col items-center gap-1.5 min-w-[36px]">
+                <span className={`text-xs font-medium ${isToday ? "text-white" : "text-zinc-500"}`}>{jour}</span>
+                <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-xs font-bold transition-all ${
+                  seance
+                    ? isToday
+                      ? "bg-[#22C55E] text-black"
+                      : "bg-[#22C55E]/20 text-[#22C55E] border border-[#22C55E]/30"
+                    : isToday
+                    ? "bg-zinc-700 text-white"
+                    : "bg-zinc-800/50 text-zinc-600"
+                }`}>
+                  {seance ? (
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  ) : "·"}
+                </div>
+                {seance && (
+                  <span className="text-[9px] text-zinc-500 text-center leading-tight max-w-[36px] truncate">
+                    {seance.nom.split(" ")[0]}
+                  </span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Conseil nutrition */}
       {program.conseil_nutrition && (
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
-          <h2 className="font-bold text-white mb-3">Conseil nutrition</h2>
+        <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4">
+          <p className="text-xs text-zinc-500 uppercase tracking-wider mb-2">Conseil nutrition</p>
           <p className="text-sm text-zinc-300 leading-relaxed">{program.conseil_nutrition}</p>
         </div>
       )}
